@@ -1,212 +1,182 @@
-# 🔬 Research Paper Analyzer
+````markdown
+# 🔬 PaperMind AI
 
-> An intelligent NLP-powered system that reads research PDFs and extracts summaries, keywords, topics, entities, and more — presented through a professional Streamlit dashboard.
+> AI-powered Research Paper Analyzer that transforms complex academic PDFs into smart summaries, key insights, keywords, topics, and readable notes in seconds.
+
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red)
+![NLP](https://img.shields.io/badge/AI-NLP-green)
+![License](https://img.shields.io/badge/Status-Active-success)
 
 ---
 
-## 📁 Folder Structure
+## 🚀 Overview
 
-```
-ResearchPaperAnalyzer/
-│── app.py                  ← Main Streamlit application
-│── requirements.txt        ← All Python dependencies
-│── README.md               ← This file
+Reading research papers is time-consuming and often overwhelming. **PaperMind AI** helps students, researchers, and professionals understand papers quickly by using Natural Language Processing and AI.
+
+Upload any research paper PDF and instantly get:
+
+✅ Clean Summaries  
+✅ Keywords & Topics  
+✅ Important Sentences  
+✅ Named Entities  
+✅ Smart Notes  
+✅ Comparison Between Papers  
+✅ Export Reports  
+
+---
+
+## ✨ Features
+
+### 📄 PDF Analysis
+- Upload one or multiple research papers
+- Extract text from PDFs
+- OCR support for scanned papers
+
+### 🧠 Smart Summarization
+- Short Summary
+- Medium Summary
+- Detailed Summary
+- Bullet Point Summary
+- AI Generated Abstract Summary
+
+### 🔍 NLP Insights
+- Keyword Extraction
+- Topic Detection
+- Named Entity Recognition
+- Important Sentences
+- Tone Analysis
+
+### 📊 Visualization
+- Charts
+- Keyword Graphs
+- Word Clouds
+- Similarity Heatmaps
+
+### 📤 Export Options
+- TXT
+- CSV
+- JSON
+- PDF Reports
+
+---
+
+## 🖥️ Tech Stack
+
+| Category | Tools |
+|--------|------|
+| Frontend | Streamlit |
+| Backend | Python |
+| NLP | spaCy, NLTK |
+| ML | Scikit-learn |
+| AI Models | Transformers |
+| Similarity | Sentence-BERT |
+| Charts | Plotly, Matplotlib |
+
+---
+
+## 📁 Project Structure
+
+```bash
+PaperMind-AI/
+│── app.py
+│── requirements.txt
+│── README.md
 │
-│── modules/
-│   ├── __init__.py
-│   ├── pdf_reader.py       ← PDF text extraction (PyPDF2 + pdfplumber + OCR)
-│   ├── nlp_engine.py       ← Core NLP pipeline (spaCy, NLTK, TF-IDF, NER)
-│   ├── summarizer.py       ← Extractive + Abstractive summarization
-│   ├── topic_model.py      ← RAKE, KeyBERT, LDA topic modelling
-│   ├── similarity.py       ← Sentence-BERT / TF-IDF similarity + plagiarism
-│   └── utils.py            ← Tone detection, exports (TXT/CSV/JSON/PDF)
+├── modules/
+│   ├── pdf_reader.py
+│   ├── summarizer.py
+│   ├── nlp_engine.py
+│   ├── topic_model.py
+│   ├── similarity.py
+│   └── utils.py
 │
-│── data/                   ← Put sample PDFs here
-│── outputs/                ← Auto-generated export files
-│── assets/                 ← Static assets (logo, etc.)
-```
+├── assets/
+├── outputs/
+└── data/
+````
 
 ---
 
 ## ⚙️ Installation
 
-### 1. Prerequisites
-- Python 3.10 or 3.11 (recommended)
-- pip
-- (Optional) [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) for scanned PDFs
+### 1️⃣ Clone Repository
 
-### 2. Create a virtual environment
-```powershell
-cd ResearchPaperAnalyzer
-python -m venv venv
-.\venv\Scripts\Activate
+```bash
+git clone https://github.com/Maggiee18/research-paper-analyzer.git
+cd research-paper-analyzer
 ```
 
-### 3. Install dependencies
-```powershell
+### 2️⃣ Create Virtual Environment
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### 3️⃣ Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 4. Download spaCy model
-```powershell
-python -m spacy download en_core_web_sm
-```
+### 4️⃣ Run App
 
-### 5. (Optional) Install Tesseract OCR
-Download from: https://github.com/UB-Mannheim/tesseract/wiki  
-After installing, add its path to your environment or set in `pdf_reader.py`:
-```python
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-```
-
----
-
-## 🚀 Running Locally
-
-```powershell
+```bash
 streamlit run app.py
 ```
 
-Open your browser at **http://localhost:8501**
-
 ---
 
-## 🗺️ Workflow Explanation
+## 📸 Screenshots
 
-```
-PDF Upload
-    │
-    ▼
-PDFReader.read_pdf()
-    ├── PyPDF2 (primary extraction)
-    ├── pdfplumber (fallback for complex layouts)
-    └── OCR via pytesseract (fallback for scanned PDFs)
-    │
-    ▼
-Section Detection
-    ├── Abstract, Introduction, Methodology
-    ├── Results, Conclusion, References
-    └── DOI & Citation extraction
-    │
-    ▼
-NLPEngine.process()
-    ├── Text cleaning & normalisation
-    ├── Tokenisation + stop-word removal
-    ├── Lemmatisation (spaCy)
-    ├── Sentence segmentation
-    ├── Named Entity Recognition (NER)
-    ├── TF-IDF keyword extraction
-    ├── Domain classification (rule-based)
-    └── Important sentence highlighting
-    │
-    ▼
-Summarizer.summarize_all()
-    ├── Extractive (TextRank / TF-IDF cosine)
-    │   ├── Short (5 sentences)
-    │   ├── Medium (12 sentences)
-    │   └── Detailed (25 sentences)
-    ├── Bullet-point summary
-    ├── AI Abstractive (HuggingFace BART / DistilBART)
-    └── Future work extraction (heuristic)
-    │
-    ▼
-TopicModeler.extract_all()
-    ├── RAKE keyword extraction
-    ├── KeyBERT (BERT-based keyphrase)
-    ├── LDA topic modelling (gensim / sklearn)
-    └── Merged de-duplicated keyword list
-    │
-    ▼
-ToneAnalyzer.analyze()
-    └── Positive / Neutral / Critical / Exploratory
-    │
-    ▼
-Streamlit Dashboard (7 pages)
-    ├── Upload & Home
-    ├── Analyse Paper
-    ├── Summary View
-    ├── Keywords & Entities
-    ├── Topics View
-    ├── Compare Papers (similarity heatmap)
-    └── Export Report (TXT / CSV / JSON / PDF)
+Add your project screenshots here.
+
+```markdown
+![Dashboard](images/dashboard.png)
+![Summary](images/summary.png)
+![Analysis](images/analysis.png)
 ```
 
 ---
 
-## 🧩 Pages
+## 🎯 Use Cases
 
-| Page | Description |
-|------|-------------|
-| 🏠 Upload & Home | Upload one or multiple PDFs, trigger analysis |
-| 📄 Analyse Paper | Title, authors, sections, entities, DOI, tone |
-| 📝 Summary View | Short / Medium / Detailed / Bullet / Abstractive AI |
-| 🔑 Keywords & Entities | TF-IDF chart, word cloud, NER entities, stats |
-| 🧭 Topics View | LDA pie chart, RAKE + KeyBERT keywords |
-| 🔗 Compare Papers | Semantic similarity heatmap, plagiarism check |
-| 📤 Export Report | Download as TXT, CSV, JSON, or PDF |
-
----
-
-## 📊 NLP Techniques Used
-
-| Technique | Library |
-|-----------|---------|
-| PDF extraction | PyPDF2, pdfplumber |
-| OCR | pytesseract + pdf2image |
-| Tokenisation & lemmatisation | spaCy |
-| Stop-word removal | spaCy / NLTK |
-| Named Entity Recognition | spaCy (en_core_web_sm) |
-| TF-IDF keyword extraction | scikit-learn |
-| RAKE keyword extraction | rake-nltk |
-| BERT keyword extraction | KeyBERT |
-| LDA topic modelling | gensim / scikit-learn |
-| Extractive summarisation | TextRank (TF-IDF cosine) |
-| Abstractive summarisation | HuggingFace Transformers (DistilBART) |
-| Semantic similarity | Sentence-Transformers (all-MiniLM-L6-v2) |
-| Sentiment / tone | Custom rule-based lexicon |
-| Visualisation | Plotly, Matplotlib, WordCloud |
-| Export | fpdf2, csv, json |
-
----
-
-## 🧪 Sample Test PDFs
-
-Download free sample research papers from:
-- [arXiv.org](https://arxiv.org)
-- [Semantic Scholar](https://www.semanticscholar.org)
-- [PubMed Central](https://www.ncbi.nlm.nih.gov/pmc/)
-- [IEEE Xplore](https://ieeexplore.ieee.org) (open-access papers)
-
-Place them in the `data/` folder and upload from the app.
+* Students reading academic papers
+* Final year projects
+* Literature review
+* Quick paper understanding
+* Researchers comparing papers
+* Notes generation for exams
 
 ---
 
 ## 🔮 Future Improvements
 
-1. **Multi-language support** — Detect and process non-English papers
-2. **Citation graph** — Build a network graph of references
-3. **Streaming summarisation** — Show AI summary token-by-token in real time
-4. **Custom model fine-tuning** — Train on domain-specific corpora
-5. **Database storage** — Save analyses to SQLite / PostgreSQL
-6. **REST API** — Expose endpoints via FastAPI for programmatic access
-7. **Browser extension** — Analyse papers directly from a browser
-8. **Batch email report** — Auto-email summary reports
-9. **Annotation mode** — Highlight and annotate sections in-browser
-10. **Embedding search** — Semantic search across all uploaded papers
+* Multi-language support
+* Chat with PDF
+* Citation generator
+* AI Q&A from papers
+* Cloud deployment
 
 ---
 
-## 👩‍💻 Built With
+## 👨‍💻 Developed By
 
-- [Python 3.11](https://python.org)
-- [Streamlit](https://streamlit.io)
-- [spaCy](https://spacy.io)
-- [Hugging Face Transformers](https://huggingface.co/transformers/)
-- [Sentence-Transformers](https://sbert.net)
-- [gensim](https://radimrehurek.com/gensim/)
-- [Plotly](https://plotly.com/python/)
-- [fpdf2](https://pyfpdf.readthedocs.io/)
+**Sai Meghana Annepu / Maggiee18**
+
+BTech CSE Student | AI & Software Projects
 
 ---
 
-*Final-year Engineering Mini-Project • Research Paper Analyzer v1.0*
+## 📜 License
+
+MIT License
+
+---
+
+> Making research papers easy to understand with AI.
+
+```
+:contentReference[oaicite:0]{index=0}
+```
