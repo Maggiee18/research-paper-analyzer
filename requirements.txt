@@ -1,0 +1,57 @@
+# ============================================================
+# PaperMind AI — Final Integrated requirements.txt
+# ============================================================
+
+# --- Core ---
+streamlit>=1.32.0
+python-dotenv>=1.0.0
+bcrypt>=4.1.0            # Required for Persistent Auth Hub
+
+# --- PDF Parsing & Extraction ---
+PyMuPDF>=1.23.0          # fitz — Elite primary parser
+pdfplumber>=0.11.0       # Fallback parser
+PyPDF2>=3.0.1            # Secondary fallback
+pytesseract>=0.3.10      # OCR support
+Pillow>=10.2.0
+pdf2image>=1.17.0
+
+# --- HTTP / Web / Elite URL Discovery ---
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.1.0
+cloudscraper>=1.2.71     # Bypass anti-bot (ACM/IEEE)
+selenium>=4.21.0         # Dynamic Discovery
+webdriver-manager>=4.0.1
+validators>=0.22.0
+gdown>=6.0.0
+
+# --- NLP Intelligence ---
+spacy>=3.7.0
+yake>=0.4.8              # Fast keyword extraction
+nltk>=3.8.1
+gensim>=4.3.2
+scikit-learn>=1.4.0
+
+# --- Transformers (Abstractive Summarization) ---
+transformers>=4.38.0
+torch>=2.2.1
+sentencepiece>=0.1.99
+tokenizers>=0.15.2
+sentence-transformers>=2.5.0
+
+# --- Visualization & Data ---
+plotly>=5.19.0
+pandas>=2.2.0
+numpy>=1.26.0
+matplotlib>=3.8.3
+wordcloud>=1.9.3
+seaborn>=0.13.2
+
+# --- Export & Reporting ---
+reportlab>=4.1.0         # PDF generation
+python-docx>=1.1.0       # DOCX generation
+fpdf2>=2.7.8             # Legacy support
+
+# --- Utilities ---
+tqdm>=4.66.0
+regex>=2023.12.25
